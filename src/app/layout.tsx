@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
+import { DemoModeBanner } from "@/components/demo/demo-mode-banner";
 import { siteConfig } from "@/lib/config/site";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
@@ -45,6 +46,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <a href="#main-content" className="fixed start-4 top-3 z-[100] -translate-y-20 rounded-xl bg-amber-400 px-4 py-2 font-black text-slate-950 focus:translate-y-0">انتقل إلى المحتوى</a>
         <Header />
+        <DemoModeBanner />
         <main id="main-content">{children}</main>
         <Footer />
       </body>

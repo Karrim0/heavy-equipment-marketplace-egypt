@@ -12,6 +12,7 @@ import type {
   WantedRequestFormValues,
 } from "./types";
 import { getRequestPublicMediaUrl, sanitizeRequestSearch } from "./utils";
+import { isDemoModeEnabled } from "@/lib/config/demo";
 
 const cardSelect = `
   id,slug,title_ar,request_type,equipment_model,part_name,urgency,governorate_id,delivery_location,
@@ -80,8 +81,9 @@ export async function getWantedRequestsData(params: WantedRequestsQuery) {
   let query = supabase
     .from("wanted_requests")
     .select(cardSelect, { count: "exact" })
-    .in("status", ["published", "receiving_responses"])
-    .eq("is_demo", false);
+    .in("status", ["published", "receiving_responses"]);
+
+  if (!isDemoModeEnabled) query = query.eq("is_demo", false);
 
   const q = sanitizeRequestSearch(params.q ?? "");
   if (q) query = query.or(`title_ar.ilike.%${q}%,description_ar.ilike.%${q}%,part_name.ilike.%${q}%,part_number.ilike.%${q}%,equipment_model.ilike.%${q}%`);
@@ -114,12 +116,15 @@ export async function getWantedRequestsData(params: WantedRequestsQuery) {
 
 export async function getWantedRequestBySlug(slug: string) {
   const supabase = await createClient();
-  const { data, error } = await supabase
+  let query = supabase
     .from("wanted_requests")
     .select(detailSelect)
     .eq("slug", slug)
-    .in("status", ["published", "receiving_responses", "matched", "fulfilled"])
-    .maybeSingle();
+    .in("status", ["published", "receiving_responses", "matched", "fulfilled"]);
+
+  if (!isDemoModeEnabled) query = query.eq("is_demo", false);
+
+  const { data, error } = await query.maybeSingle();
   if (error || !data) notFound();
   const request = data as unknown as WantedRequestDetailsData;
   return { ...request, media: await hydrateMediaUrls(supabase, request.media) };
@@ -127,12 +132,16 @@ export async function getWantedRequestBySlug(slug: string) {
 
 export async function getRelatedWantedRequests(request: WantedRequestDetailsData) {
   const supabase = await createClient();
-  const { data } = await supabase
+  let query = supabase
     .from("wanted_requests")
     .select(cardSelect)
     .in("status", ["published", "receiving_responses"])
     .eq("category_id", request.category?.id ?? "00000000-0000-0000-0000-000000000000")
-    .neq("id", request.id)
+    .neq("id", request.id);
+
+  if (!isDemoModeEnabled) query = query.eq("is_demo", false);
+
+  const { data } = await query
     .order("published_at", { ascending: false })
     .limit(4);
   return Promise.all(((data ?? []) as unknown as WantedRequestCardData[]).map((item) => normalizeCard(supabase, item)));
