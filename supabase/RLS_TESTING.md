@@ -49,3 +49,51 @@ Use separate browser profiles or Supabase test users: Owner A, Owner B, Admin, a
 
 8. Upload a renamed non-image file with an image MIME type and confirm server signature validation rejects it.
 9. Attempt to save a subcategory under another subcategory and confirm the database rejects it.
+
+
+## Phase 3 — wanted requests and supplier responses
+
+### Anonymous visitor
+
+- Can read only requests in public states: `published`, `receiving_responses`, `matched`, or `fulfilled`.
+- Can read only public request media, never serial numbers, nameplate images, private documents, responses, or response attachments.
+- Cannot submit a response without authentication.
+
+### Request owner
+
+- Can create requests only with their own `owner_id` and default `draft` status.
+- Can edit/delete only `draft` or `rejected` requests.
+- Cannot directly set moderation fields, response count, view count, snapshots, or status.
+- Can submit through `submit_wanted_request`.
+- Can read all responses and attachments linked to their own request.
+- Can shortlist, accept, reject, or mark a response viewed only through `set_request_response_status`.
+- Can cancel or mark fulfilled only through `set_wanted_request_owner_status`.
+
+### Supplier / responder
+
+- Cannot respond to their own request.
+- Can submit only one response per request.
+- Can respond only while the request is `published` or `receiving_responses`.
+- Can read only responses they submitted.
+- Can withdraw only `submitted`, `viewed`, or `shortlisted` responses.
+- Can upload response attachments only under `response-attachments/<their-user-id>/<response-id>/...`.
+- Cannot read another supplier's response or attachment.
+
+### Admin
+
+- Can read every request state, private request data, all responses, reviews, and view records.
+- Can approve, reject, or archive through `moderate_wanted_request`.
+- Every moderation action must create both a `wanted_request_reviews` row and an `audit_logs` row.
+
+## Phase 3 adversarial checks
+
+1. Insert a request using another user's `owner_id`.
+2. Directly update a request from `draft` to `published`.
+3. Read `wanted_request_private` as anonymous or another user.
+4. Fetch a private nameplate/document URL as an unauthorized user.
+5. Respond to your own request.
+6. Submit a second response to the same request.
+7. Read another supplier's response or attachment.
+8. Accept a response while authenticated as someone other than the request owner.
+9. Upload files outside the authenticated user's Storage folder.
+10. Put an email, phone number, or WhatsApp mention in public request/response text and confirm validation rejects it.
