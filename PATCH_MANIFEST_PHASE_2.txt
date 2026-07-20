@@ -1,0 +1,56 @@
+Heavy Equipment Marketplace Egypt — Phase 2 patch
+
+Changed and added files:
+1fe49b7daf0644c8  APPLY_AND_TEST_PHASE_2.md
+77a513dab5c67ec7  PHASE_2_SUMMARY.md
+ed20e0d01207bf07  README.md
+cc4213de8bd41c43  next.config.ts
+77105d2579b3163e  package.json
+fb84b11946d1c2fc  src/app/admin/equipment/[id]/page.tsx
+7688b43aa7850a66  src/app/admin/equipment/page.tsx
+ec7c0855779aecc6  src/app/admin/layout.tsx
+21506f13c4a19296  src/app/admin/page.tsx
+bb1ccad1b1f8361f  src/app/admin/taxonomy/page.tsx
+68b8f9939fb3f22c  src/app/dashboard/equipment/[id]/edit/page.tsx
+951398428d86ca67  src/app/dashboard/equipment/[id]/page.tsx
+dd64dd090d17607e  src/app/dashboard/equipment/loading.tsx
+c2042168304bf09b  src/app/dashboard/equipment/new/page.tsx
+3ac405bf2cee4e07  src/app/dashboard/equipment/page.tsx
+3dfd9e6bedb03a2a  src/app/dashboard/layout.tsx
+a92847313ae782a1  src/app/dashboard/page.tsx
+70efe8a617cb6808  src/app/layout.tsx
+58ee60536034bdea  src/app/marketplace/[slug]/page.tsx
+2fdf8fe087840968  src/app/marketplace/error.tsx
+3497c2108e102671  src/app/marketplace/loading.tsx
+fd8c889f11cae6f7  src/app/marketplace/page.tsx
+19b71299c2995555  src/app/page.tsx
+d4de88999d74b31f  src/components/layout/header.tsx
+a8198b9e6052048f  src/features/equipment/actions.ts
+a99f82aea2ae0e46  src/features/equipment/components/equipment-card.tsx
+0fff2454b1f241cf  src/features/equipment/components/equipment-form.tsx
+8c6bf68cd55fff1f  src/features/equipment/components/equipment-gallery.tsx
+a5549ef6d0857a31  src/features/equipment/components/image-uploader.tsx
+605fe33acd4bc5b0  src/features/equipment/components/marketplace-filters.tsx
+6017e495db7d308a  src/features/equipment/components/moderation-form.tsx
+afeb5e7843617270  src/features/equipment/components/pagination.tsx
+06bfd04abce6b2a0  src/features/equipment/components/share-button.tsx
+ad74bc91c94e8d66  src/features/equipment/components/status-badge.tsx
+c3dcaa29eca2c02b  src/features/equipment/constants.ts
+7c42b5e105c8dae3  src/features/equipment/data.ts
+e1b1bc8a98b2c60f  src/features/equipment/permissions.test.ts
+a12a6096b3932290  src/features/equipment/permissions.ts
+1698a73b5e07b105  src/features/equipment/taxonomy-actions.ts
+7f3fb9d4dd86fa1e  src/features/equipment/types.ts
+5e35127d1b2d560e  src/features/equipment/utils.test.ts
+3ad3d61d99c8eed6  src/features/equipment/utils.ts
+d546d4b01edabf4c  src/features/equipment/validation.test.ts
+5f910934d495c4de  src/features/equipment/validation.ts
+6587533b7758008a  src/lib/auth/permissions.ts
+182de8637d39d0a0  supabase/RLS_TESTING.md
+76a21223682e2889  supabase/admin/001_promote_admin.sql.example
+ce45c0d947f6973f  supabase/migrations/20260720170000_phase2_equipment_marketplace.sql
+7cbe7e57748f30fe  supabase/seed/002_phase2_equipment.sql
+
+Total files: 49
+Apply on top of the completed Phase 1 repository.
+Read APPLY_AND_TEST_PHASE_2.md before running SQL or tests.
