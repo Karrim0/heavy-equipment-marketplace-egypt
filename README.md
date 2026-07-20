@@ -6,9 +6,9 @@
 
 - **Phase 1:** الأساس، Auth، Profiles، Roles، Supabase وRLS.
 - **Phase 2:** سوق المعدات الكامل، الصور، البحث والفلاتر، صفحات التفاصيل، إدارة إعلانات المستخدم، ومراجعة الإدارة.
-- **Phase 3:** طلبات السوق وعروض الموردين — المرحلة التالية.
+- **Phase 3:** طلبات السوق، الصور والمستندات، عروض الموردين، إدارة العروض، ومراجعة الإدارة.
 
-راجع `PHASE_1_SUMMARY.md` و`PHASE_2_SUMMARY.md` للتفاصيل.
+راجع ملفات `PHASE_1_SUMMARY.md` و`PHASE_2_SUMMARY.md` و`PHASE_3_SUMMARY.md`.
 
 ## التقنية
 
@@ -44,6 +44,8 @@ npm run dev
 2. `supabase/seed/001_foundation.sql`
 3. `supabase/migrations/20260720170000_phase2_equipment_marketplace.sql`
 4. `supabase/seed/002_phase2_equipment.sql`
+5. `supabase/migrations/20260720200000_phase3_wanted_requests.sql`
+6. `supabase/seed/003_phase3_wanted_requests.sql`
 
 لترقية حساب موجود إلى Admin، عدّل وشغّل:
 
@@ -51,14 +53,27 @@ npm run dev
 supabase/admin/001_promote_admin.sql.example
 ```
 
-## أهم مسارات Phase 2
+## أهم المسارات
 
-- `/marketplace` — السوق والفلاتر
-- `/marketplace/[slug]` — تفاصيل المعدة
-- `/dashboard/equipment` — إعلانات المستخدم
-- `/dashboard/equipment/new` — إضافة معدة
-- `/admin/equipment` — مراجعة الإدارة
-- `/admin/taxonomy` — إدارة التصنيفات والماركات
+### سوق المعدات
+
+- `/marketplace`
+- `/marketplace/[slug]`
+- `/dashboard/equipment`
+- `/dashboard/equipment/new`
+- `/admin/equipment`
+- `/admin/taxonomy`
+
+### طلبات السوق
+
+- `/wanted-requests`
+- `/wanted-requests/[slug]`
+- `/dashboard/requests`
+- `/dashboard/requests/new`
+- `/dashboard/requests/[id]`
+- `/dashboard/responses`
+- `/admin/requests`
+- `/admin/requests/[id]`
 
 ## فحوصات الجودة
 
@@ -73,10 +88,13 @@ npm run build
 
 - كل الجداول المكشوفة عبر Supabase عليها RLS.
 - هوية المستخدم مشتقة من الجلسة على السيرفر، وليس من User ID مرسل من المتصفح.
-- الرقم المسلسل محفوظ في جدول خاص لا يملكه الزوار.
-- المستخدم لا يستطيع قبول أو نشر إعلانه مباشرة.
-- الصور العامة منفصلة عن بيانات التواصل الخاصة، مع سياسات كتابة مرتبطة بمجلد المستخدم وفحص توقيع الملف على السيرفر.
-- العمليات الإدارية تتحقق من دور Admin على السيرفر وتسجل Audit Log.
+- الأرقام المسلسلة وصور لوحات البيانات والمستندات الحساسة تحفظ في مسارات خاصة.
+- المستخدم لا يستطيع نشر إعلان أو طلب مباشرة؛ المحتوى يدخل مراجعة الإدارة.
+- صاحب الطلب لا يستطيع إرسال عرض على طلبه.
+- كل مورد يستطيع إرسال عرض واحد فقط لكل طلب.
+- بيانات التواصل ممنوعة داخل النصوص العامة والعروض، ولا تُشارك تلقائيًا.
+- مرفقات الموردين خاصة بصاحب العرض وصاحب الطلب والإدارة فقط.
+- العمليات الإدارية تسجل سجل مراجعة وAudit Log.
 
 ## النشر على Vercel
 
@@ -85,8 +103,9 @@ npm run build
 3. أضف متغيرات البيئة.
 4. غيّر `NEXT_PUBLIC_SITE_URL` إلى رابط الإنتاج.
 5. أضف رابط الإنتاج وAuth callback داخل Supabase.
-6. طبّق جميع migrations وseed المطلوبة قبل فتح التسجيل للعامة.
+6. طبّق جميع migrations قبل فتح التسجيل للعامة.
+7. Seed Phase 3 اختياري للتطوير فقط، وكل بياناته موسومة `is_demo=true`.
 
 ## المرحلة التالية
 
-Phase 3 ستضيف Wanted Requests، المرفقات، ردود الموردين، وقائمة العروض داخل Dashboard.
+Phase 4 ستضيف طلبات التواصل وإطلاق بيانات الاتصال بشكل مُدار، المفضلة، الإشعارات، البلاغات، التوثيق، وسجل الإدارة الموسع.
