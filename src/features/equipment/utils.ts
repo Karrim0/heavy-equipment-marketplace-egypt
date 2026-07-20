@@ -12,6 +12,7 @@ export function createEquipmentSlug(title: string, id: string) {
 
 export function getEquipmentImageUrl(path?: string | null) {
   if (!path) return null;
+  if (path.startsWith("/") || /^https?:\/\//i.test(path)) return path;
   const baseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
   if (!baseUrl) return null;
   const encodedPath = path.split("/").map(encodeURIComponent).join("/");

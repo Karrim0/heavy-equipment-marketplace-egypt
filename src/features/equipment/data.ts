@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { requireUser } from "@/lib/auth/current-user";
 import { createClient } from "@/lib/supabase/server";
 import { sanitizeSearchTerm } from "./utils";
+import { isDemoModeEnabled } from "@/lib/config/demo";
 import type {
   EquipmentBrand,
   EquipmentCardData,
@@ -80,8 +81,9 @@ export async function getMarketplaceData(params: MarketplaceQuery) {
   let query = supabase
     .from("equipment_listings")
     .select(cardSelect, { count: "exact" })
-    .eq("status", "approved")
-    .eq("is_demo", false);
+    .eq("status", "approved");
+
+  if (!isDemoModeEnabled) query = query.eq("is_demo", false);
 
   const q = sanitizeSearchTerm(params.q ?? "");
   if (q) query = query.or(`title_ar.ilike.%${q}%,description_ar.ilike.%${q}%,model.ilike.%${q}%`);
@@ -132,12 +134,15 @@ export async function getMarketplaceData(params: MarketplaceQuery) {
 
 export async function getEquipmentBySlug(slug: string) {
   const supabase = await createClient();
-  const { data, error } = await supabase
+  let query = supabase
     .from("equipment_listings")
     .select(detailSelect)
     .eq("slug", slug)
-    .eq("status", "approved")
-    .maybeSingle();
+    .eq("status", "approved");
+
+  if (!isDemoModeEnabled) query = query.eq("is_demo", false);
+
+  const { data, error } = await query.maybeSingle();
   if (error || !data) notFound();
   const listing = data as unknown as EquipmentDetailsData;
   return { ...listing, images: sortImages(listing.images) };
@@ -145,12 +150,16 @@ export async function getEquipmentBySlug(slug: string) {
 
 export async function getRelatedEquipment(listing: EquipmentDetailsData) {
   const supabase = await createClient();
-  const { data } = await supabase
+  let query = supabase
     .from("equipment_listings")
     .select(cardSelect)
     .eq("status", "approved")
     .eq("category_id", (listing.category as { id?: string } | null)?.id ?? "00000000-0000-0000-0000-000000000000")
-    .neq("id", listing.id)
+    .neq("id", listing.id);
+
+  if (!isDemoModeEnabled) query = query.eq("is_demo", false);
+
+  const { data } = await query
     .order("is_featured", { ascending: false })
     .order("published_at", { ascending: false })
     .limit(4);

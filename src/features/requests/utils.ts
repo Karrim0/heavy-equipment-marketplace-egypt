@@ -12,6 +12,7 @@ export function createWantedRequestSlug(title: string, id: string) {
 
 export function getRequestPublicMediaUrl(path?: string | null, bucket = "wanted-request-images") {
   if (!path) return null;
+  if (path.startsWith("/") || /^https?:\/\//i.test(path)) return path;
   const baseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
   if (!baseUrl) return null;
   const encodedPath = path.split("/").map(encodeURIComponent).join("/");
