@@ -1,0 +1,25 @@
+Phase 4 patch target: completed Phase 3 project
+Version: 0.4.0
+
+Core additions:
+- src/features/trust/*
+- src/app/dashboard/leads/*
+- src/app/dashboard/saved/*
+- src/app/dashboard/notifications/*
+- src/app/dashboard/reports/*
+- src/app/dashboard/verification/*
+- src/app/admin/leads/*
+- src/app/admin/reports/*
+- src/app/admin/verification/*
+- src/app/admin/users/*
+- src/app/admin/audit/*
+- supabase/migrations/20260720230000_phase4_leads_trust.sql
+- supabase/seed/004_phase4_trust.sql
+
+Integrated updates:
+- Public equipment and wanted-request details
+- User and admin navigation
+- Header notification dropdown
+- Dashboard and admin statistics
+- Accepted supplier-response contact workflow
+- Package version and documentation

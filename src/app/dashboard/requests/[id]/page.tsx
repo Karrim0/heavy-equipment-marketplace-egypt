@@ -18,6 +18,8 @@ import {
 import { getOwnerWantedRequest } from "@/features/requests/data";
 import { canOwnerCancelWantedRequest, canOwnerEditWantedRequest, canOwnerManageResponse } from "@/features/requests/permissions";
 import { formatRequestBudget, formatRequestDate } from "@/features/requests/utils";
+import { createInterestRequestAction } from "@/features/trust/actions";
+import { InterestRequestForm } from "@/features/trust/components/interest-request-form";
 
 export default async function OwnerWantedRequestPage({
   params,
@@ -80,7 +82,7 @@ export default async function OwnerWantedRequestPage({
           {response.status !== "shortlisted" ? <form action={manageRequestResponseAction.bind(null, response.id, "shortlisted")}><Button type="submit" variant="outline">إضافة للقائمة المختصرة</Button></form> : null}
           <form action={manageRequestResponseAction.bind(null, response.id, "accepted")}><Button type="submit">قبول مبدئي</Button></form>
           <form action={manageRequestResponseAction.bind(null, response.id, "rejected")}><Button type="submit" variant="ghost" className="text-red-700">رفض العرض</Button></form>
-        </div> : null}
+        </div> : null}{response.status === "accepted" ? <div className="mt-5 rounded-xl border border-amber-200 bg-amber-50 p-4"><h4 className="font-black">طلب تبادل بيانات التواصل</h4><p className="mt-1 text-sm text-slate-600">بعد اعتماد الإدارة ستظهر بيانات التواصل للطرفين.</p><div className="mt-3"><InterestRequestForm compact action={createInterestRequestAction.bind(null, "request_response", response.id)} /></div></div> : null}
       </Card>)}</div> : <Card className="mt-5 p-8 text-center"><h3 className="text-xl font-black">لم تصل عروض بعد</h3><p className="mt-2 text-slate-500">سيظهر هنا أي عرض يقدمه مورد أو بائع مسجل.</p></Card>}
     </section>
   </div>;

@@ -296,7 +296,7 @@ export async function updateEquipmentAction(id: string, _: ActionState, formData
   redirect(`/dashboard/equipment/${id}?updated=1`);
 }
 
-export async function submitEquipmentListingAction(id: string, _formData: FormData) {
+export async function submitEquipmentListingAction(id: string) {
   await requireUser();
   const supabase = await createClient();
   const { error } = await supabase.rpc("submit_equipment_listing", { target_listing_id: id });
@@ -306,7 +306,7 @@ export async function submitEquipmentListingAction(id: string, _formData: FormDa
   redirect(`/dashboard/equipment/${id}?submitted=1`);
 }
 
-export async function setEquipmentOwnerStatusAction(id: string, status: "approved" | "paused" | "sold", _formData: FormData) {
+export async function setEquipmentOwnerStatusAction(id: string, status: "approved" | "paused" | "sold") {
   await requireUser();
   const supabase = await createClient();
   const { error } = await supabase.rpc("set_equipment_owner_status", { target_listing_id: id, target_status: status });
@@ -317,7 +317,7 @@ export async function setEquipmentOwnerStatusAction(id: string, status: "approve
   redirect(`/dashboard/equipment/${id}?statusChanged=1`);
 }
 
-export async function deleteEquipmentListingAction(id: string, _formData: FormData) {
+export async function deleteEquipmentListingAction(id: string) {
   const user = await requireUser();
   const supabase = await createClient();
   const { data: images } = await supabase.from("equipment_images").select("storage_path").eq("listing_id", id);
