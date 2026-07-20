@@ -1,0 +1,6 @@
+-- Replace the email below, then run this once in Supabase SQL Editor.
+insert into public.user_roles(user_id, role)
+select id, 'admin'
+from auth.users
+where lower(email) = lower('YOUR_ADMIN_EMAIL@example.com')
+on conflict(user_id, role) do nothing;

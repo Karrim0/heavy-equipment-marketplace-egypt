@@ -1,6 +1,6 @@
 {
   "name": "heavy-equipment-marketplace-egypt",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
@@ -35,5 +35,7 @@
     "typescript": "^5.9.3",
     "vitest": "4.1.10"
   },
-  "engines": { "node": ">=20.9.0" }
+  "engines": {
+    "node": ">=20.9.0"
+  }
 }

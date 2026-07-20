@@ -1,19 +1,25 @@
-# سوق المعدات — Phase 1
+# سوق المعدات
 
-Arabic RTL foundation for an Egyptian heavy-equipment marketplace. This phase includes the secure product foundation, not fake marketplace buttons pretending the later modules are finished.
+منصة عربية RTL متخصصة لسوق المعدات الثقيلة في مصر، مبنية باستخدام Next.js وSupabase مع مراجعة المحتوى وحماية بيانات التواصل.
 
-## Stack
+## الحالة الحالية
 
-- Next.js 16 App Router
-- React 19 + strict TypeScript
+- **Phase 1:** الأساس، Auth، Profiles، Roles، Supabase وRLS.
+- **Phase 2:** سوق المعدات الكامل، الصور، البحث والفلاتر، صفحات التفاصيل، إدارة إعلانات المستخدم، ومراجعة الإدارة.
+- **Phase 3:** طلبات السوق وعروض الموردين — المرحلة التالية.
+
+راجع `PHASE_1_SUMMARY.md` و`PHASE_2_SUMMARY.md` للتفاصيل.
+
+## التقنية
+
+- Next.js 16 App Router وReact 19
+- TypeScript Strict
 - Tailwind CSS 4
-- Supabase PostgreSQL, Auth, Storage, RLS
-- `@supabase/ssr` cookie sessions
-- Zod validation
-- React Hook Form installed for upcoming multi-step equipment/request forms
+- Supabase PostgreSQL وAuth وStorage وRLS
+- Zod وReact Hook Form
 - Vitest
 
-## Start locally
+## التشغيل المحلي
 
 ```bash
 npm install
@@ -21,32 +27,40 @@ cp .env.example .env.local
 npm run dev
 ```
 
-Fill `.env.local` with values from Supabase Project Settings. Never expose `SUPABASE_SERVICE_ROLE_KEY` in client code.
+على Windows CMD:
 
-## Database
+```bat
+copy .env.example .env.local
+npm run dev
+```
 
-Run in order:
+املأ `.env.local` بقيم مشروع Supabase. لا تضع `SUPABASE_SERVICE_ROLE_KEY` في Git أو Client Components.
+
+## قاعدة البيانات
+
+شغّل الملفات بالترتيب:
 
 1. `supabase/migrations/20260720133000_phase1_foundation.sql`
 2. `supabase/seed/001_foundation.sql`
+3. `supabase/migrations/20260720170000_phase2_equipment_marketplace.sql`
+4. `supabase/seed/002_phase2_equipment.sql`
 
-Or use the Supabase CLI:
+لترقية حساب موجود إلى Admin، عدّل وشغّل:
 
-```bash
-supabase link --project-ref YOUR_PROJECT_REF
-supabase db push
-supabase db seed
+```text
+supabase/admin/001_promote_admin.sql.example
 ```
 
-## Supabase Auth URLs
+## أهم مسارات Phase 2
 
-Add these to Auth URL Configuration:
+- `/marketplace` — السوق والفلاتر
+- `/marketplace/[slug]` — تفاصيل المعدة
+- `/dashboard/equipment` — إعلانات المستخدم
+- `/dashboard/equipment/new` — إضافة معدة
+- `/admin/equipment` — مراجعة الإدارة
+- `/admin/taxonomy` — إدارة التصنيفات والماركات
 
-- `http://localhost:3000`
-- `http://localhost:3000/auth/callback`
-- Your production site and callback after deployment
-
-## Quality checks
+## فحوصات الجودة
 
 ```bash
 npm run typecheck
@@ -55,38 +69,24 @@ npm run test
 npm run build
 ```
 
-## First admin
+## قواعد الأمان
 
-Create a normal account, copy its Auth user UUID, then run:
+- كل الجداول المكشوفة عبر Supabase عليها RLS.
+- هوية المستخدم مشتقة من الجلسة على السيرفر، وليس من User ID مرسل من المتصفح.
+- الرقم المسلسل محفوظ في جدول خاص لا يملكه الزوار.
+- المستخدم لا يستطيع قبول أو نشر إعلانه مباشرة.
+- الصور العامة منفصلة عن بيانات التواصل الخاصة، مع سياسات كتابة مرتبطة بمجلد المستخدم وفحص توقيع الملف على السيرفر.
+- العمليات الإدارية تتحقق من دور Admin على السيرفر وتسجل Audit Log.
 
-```sql
-insert into public.user_roles(user_id,role)
-values('REPLACE_WITH_USER_UUID','admin')
-on conflict(user_id,role) do nothing;
-```
+## النشر على Vercel
 
-## Security notes
+1. ادفع المشروع إلى GitHub.
+2. استورده داخل Vercel.
+3. أضف متغيرات البيئة.
+4. غيّر `NEXT_PUBLIC_SITE_URL` إلى رابط الإنتاج.
+5. أضف رابط الإنتاج وAuth callback داخل Supabase.
+6. طبّق جميع migrations وseed المطلوبة قبل فتح التسجيل للعامة.
 
-- Identity comes from the server session, never a browser-submitted user ID.
-- Every Phase 1 API-facing table has RLS enabled.
-- Users can edit their own profile only.
-- Verification status and role assignment are not user-editable columns.
-- Contact fields are private by default.
-- The Storage bucket is private and namespaced by user UUID.
-- Auth callback redirects accept internal paths only.
+## المرحلة التالية
 
-## Deploy to Vercel
-
-1. Push to GitHub.
-2. Import into Vercel.
-3. Add environment variables.
-4. Set `NEXT_PUBLIC_SITE_URL` to the production origin.
-5. Add the production callback URL in Supabase Auth.
-6. Apply migrations before public registration.
-
-## Roadmap
-
-- Phase 2: equipment listings, image galleries, marketplace filters, listing moderation
-- Phase 3: wanted requests and supplier responses
-- Phase 4: leads, notifications, saved items, reports, verification
-- Phase 5: SEO, accessibility, performance, tests, deployment hardening
+Phase 3 ستضيف Wanted Requests، المرفقات، ردود الموردين، وقائمة العروض داخل Dashboard.
