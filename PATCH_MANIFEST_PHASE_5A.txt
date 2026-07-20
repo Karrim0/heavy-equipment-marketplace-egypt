@@ -1,0 +1,47 @@
+Phase 5A patch contents
+=======================
+
+Brand assets
+- public/brand/logo-mark.svg
+- public/brand/logo-horizontal.svg
+- public/og-cover.png
+- public/site.webmanifest
+- src/app/icon.svg
+
+Industrial illustrations
+- public/images/banners/*.svg
+- public/images/categories/*.svg
+
+New components
+- src/components/brand/brand-logo.tsx
+- src/components/layout/mobile-menu.tsx
+- src/components/ui/nav-link.tsx
+- src/components/ui/page-hero.tsx
+- src/components/ui/section-heading.tsx
+
+Redesigned files
+- src/app/globals.css
+- src/app/layout.tsx
+- src/app/page.tsx
+- src/app/(auth)/auth/layout.tsx
+- src/app/marketplace/page.tsx
+- src/app/wanted-requests/page.tsx
+- src/app/dashboard/layout.tsx
+- src/app/dashboard/page.tsx
+- src/app/admin/layout.tsx
+- src/app/admin/page.tsx
+- src/components/layout/header.tsx
+- src/components/layout/footer.tsx
+- src/components/ui/button.tsx
+- src/components/ui/card.tsx
+- src/components/ui/input.tsx
+- src/components/ui/select.tsx
+- src/components/ui/textarea.tsx
+- src/features/equipment/components/equipment-card.tsx
+- src/features/requests/components/request-card.tsx
+- src/lib/config/site.ts
+- package.json
+- package-lock.json
+- README.md
+
+No database migration is included.
