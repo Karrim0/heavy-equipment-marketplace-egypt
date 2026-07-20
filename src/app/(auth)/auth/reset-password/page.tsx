@@ -1,0 +1,1 @@
+import { ResetForm } from "@/features/auth/components/forms";export default function Page(){return <div className="mt-7"><h1 className="text-center text-3xl font-black">كلمة مرور جديدة</h1><div className="mt-7"><ResetForm/></div></div>}

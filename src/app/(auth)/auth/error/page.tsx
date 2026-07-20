@@ -1,0 +1,1 @@
+import { Alert } from "@/components/ui/alert";export default function Page(){return <div className="mt-8"><h1 className="text-2xl font-black">تعذر إكمال العملية</h1><Alert variant="error" className="mt-5">الرابط غير صالح أو انتهت صلاحيته.</Alert></div>}

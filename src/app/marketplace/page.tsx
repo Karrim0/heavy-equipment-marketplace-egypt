@@ -1,0 +1,1 @@
+import { Card } from "@/components/ui/card";export default function Page(){return <div className="container-shell py-16"><Card className="p-10 text-center"><h1 className="text-3xl font-black">سوق المعدات</h1><p className="mt-3 text-slate-500">سيتم تنفيذ الإعلانات والبحث والفلاتر في Phase 2.</p></Card></div>}

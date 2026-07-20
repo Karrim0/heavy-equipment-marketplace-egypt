@@ -1,0 +1,1 @@
+export default async function Page({searchParams}:{searchParams:Promise<{email?:string}>}){const{email}=await searchParams;return <div className="mt-8 text-center"><h1 className="text-3xl font-black">راجع بريدك</h1><p className="mt-4 leading-8 text-slate-500">أرسلنا رابط تأكيد{email?` إلى ${email}`:""}.</p></div>}

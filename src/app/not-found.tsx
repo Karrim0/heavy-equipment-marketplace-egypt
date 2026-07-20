@@ -1,0 +1,1 @@
+import Link from "next/link";export default function NotFound(){return <div className="container-shell py-20 text-center"><h1 className="text-5xl font-black">404</h1><Link className="mt-5 inline-block font-bold text-amber-700" href="/">العودة للرئيسية</Link></div>}

@@ -1,0 +1,1 @@
+import { describe,it,expect } from "vitest";import { profileSchema } from "./validation";describe("profile",()=>{it("requires company name",()=>expect(profileSchema.safeParse({fullName:"كريم محمد",accountType:"company",companyName:"",phone:"",whatsapp:"",governorateId:"",cityOrArea:"",description:"",yearsExperience:""}).success).toBe(false));});

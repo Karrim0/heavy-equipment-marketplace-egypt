@@ -1,0 +1,2 @@
+import { siteConfig } from "@/lib/config/site";
+export function Footer(){return <footer className="mt-16 border-t border-slate-200 bg-white"><div className="container-shell py-8"><p className="font-black">{siteConfig.name}</p><p className="mt-2 max-w-xl text-sm leading-7 text-slate-500">{siteConfig.description}</p><p className="mt-6 text-xs text-slate-400">© {new Date().getFullYear()} جميع الحقوق محفوظة.</p></div></footer>}

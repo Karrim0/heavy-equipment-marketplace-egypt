@@ -1,0 +1,1 @@
+import { ForgotForm } from "@/features/auth/components/forms";export default function Page(){return <div className="mt-7"><h1 className="text-center text-3xl font-black">استعادة كلمة المرور</h1><div className="mt-7"><ForgotForm/></div></div>}

@@ -1,0 +1,1 @@
+import { Card } from "@/components/ui/card";import { ProfileForm } from "@/features/profile/components/profile-form";import { getProfileData } from "@/features/profile/data";export default async function Page(){const d=await getProfileData();return <div><h1 className="text-3xl font-black">الملف الشخصي</h1><Card className="mt-6 p-6"><ProfileForm {...d}/></Card></div>}

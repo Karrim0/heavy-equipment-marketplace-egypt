@@ -1,0 +1,4 @@
+import { z } from "zod";
+const optional=(max:number)=>z.preprocess(v=>typeof v==="string"&&v.trim()===""?undefined:v,z.string().trim().max(max).optional());
+const phone=z.preprocess(v=>typeof v==="string"&&v.trim()===""?undefined:v,z.string().regex(/^[+\d][\d\s()-]{7,20}$/,"رقم الهاتف غير صحيح").optional());
+export const profileSchema=z.object({fullName:z.string().trim().min(3,"الاسم قصير").max(100),accountType:z.enum(["individual","company"]),companyName:optional(160),phone,whatsapp:phone,governorateId:z.preprocess(v=>v===""?undefined:v,z.string().uuid().optional()),cityOrArea:optional(120),description:optional(600),yearsExperience:z.preprocess(v=>v===""?undefined:Number(v),z.number().int().min(0).max(100).optional())}).superRefine((v,c)=>{if(v.accountType==="company"&&!v.companyName)c.addIssue({code:"custom",path:["companyName"],message:"اسم الشركة مطلوب"});});
