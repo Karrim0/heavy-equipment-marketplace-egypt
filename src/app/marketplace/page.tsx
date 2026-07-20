@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Grid2X2, List, PackageSearch, Plus } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
-import { PageHero } from "@/components/ui/page-hero";
 import { EquipmentCard } from "@/features/equipment/components/equipment-card";
 import { MarketplaceFilters } from "@/features/equipment/components/marketplace-filters";
 import { Pagination } from "@/features/equipment/components/pagination";
@@ -28,15 +27,11 @@ export default async function MarketplacePage({ searchParams }: { searchParams: 
   const [options, result] = await Promise.all([getEquipmentFormOptions(), getMarketplaceData(params)]);
   return (
     <main className="container-shell py-10">
-      <PageHero
-        eyebrow="سوق متخصص للمعدات الثقيلة"
-        title="سوق المعدات"
-        description={`${new Intl.NumberFormat("ar-EG").format(result.count)} إعلان مطابق — تصفح معدات موثقة التفاصيل مع حماية بيانات التواصل حتى طلب التواصل.`}
-        image="/images/banners/marketplace.svg"
-        imageAlt="بطاقات معدات داخل سوق منظم"
-        action={<Link href="/dashboard/equipment/new" className={buttonVariants()}><Plus className="size-4" />أضف معدة</Link>}
-      />
-      <div className="mt-7"><MarketplaceFilters options={options} values={params} /></div>
+      <div className="mb-8 flex flex-col justify-between gap-5 md:flex-row md:items-end">
+        <div><p className="font-black text-amber-700">سوق متخصص للمعدات الثقيلة</p><h1 className="mt-2 text-4xl font-black">سوق المعدات</h1><p className="mt-3 text-slate-600">{new Intl.NumberFormat("ar-EG").format(result.count)} إعلان مطابق — بيانات التواصل مخفية حتى طلب التواصل.</p></div>
+        <Link href="/dashboard/equipment/new" className={buttonVariants()}><Plus className="size-4" />أضف معدة</Link>
+      </div>
+      <MarketplaceFilters options={options} values={params} />
       <div className="mt-5 flex items-center justify-between gap-3"><p className="text-sm font-bold text-slate-500">طريقة العرض</p><div className="flex rounded-xl border bg-white p-1"><Link href={marketplaceViewHref(params, "grid")} className={buttonVariants({ variant: params.view !== "list" ? "primary" : "ghost", className: "h-9 px-3" })}><Grid2X2 className="size-4" />شبكة</Link><Link href={marketplaceViewHref(params, "list")} className={buttonVariants({ variant: params.view === "list" ? "primary" : "ghost", className: "h-9 px-3" })}><List className="size-4" />قائمة</Link></div></div>
       {result.listings.length ? (
         <><div className={params.view === "list" ? "mt-6 grid gap-5" : "mt-6 grid gap-6 sm:grid-cols-2 xl:grid-cols-3"}>{result.listings.map((listing) => <EquipmentCard key={listing.id} listing={listing} variant={params.view === "list" ? "list" : "grid"} />)}</div><Pagination page={result.page} totalPages={result.totalPages} searchParams={params as Record<string, string | undefined>} /></>
