@@ -113,3 +113,17 @@ Phase 4 ستضيف طلبات التواصل وإطلاق بيانات الات�
 ## Phase 4 — Leads and Trust
 
 The application now includes controlled interest requests, administrator-approved contact exchange, saved items, in-app notifications, reports, verification documents, account suspension, and audit tooling. Apply `supabase/migrations/20260720230000_phase4_leads_trust.sql` after the Phase 3 migration. Detailed steps are in `APPLY_AND_TEST_PHASE_4.md`.
+
+## Phase 5A — Visual Identity and UI/UX
+
+This patch introduces the first production-design pass without changing database behavior or business workflows:
+
+- New configurable brand identity for **سوق المعدات**.
+- SVG logo mark, horizontal logo, favicon, web manifest, and social preview image.
+- Industrial navy-and-amber design tokens and reusable visual utilities.
+- Redesigned header, mobile navigation, footer, homepage, marketplace, wanted requests, auth shell, user dashboard, and admin shell.
+- Original local industrial illustrations for hero banners and major equipment categories.
+- Stronger responsive behavior, visible focus states, reduced-motion support, and a skip-to-content link.
+- Updated equipment and wanted-request cards with image-first layouts and professional empty-state imagery.
+
+No Supabase migration is required for Phase 5A. Apply the patch, run the standard checks, and review the responsive UI before starting Admin Completion in Phase 5B.

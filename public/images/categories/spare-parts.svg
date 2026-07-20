@@ -1,0 +1,12 @@
+<svg width="820" height="580" viewBox="0 0 820 580" fill="none" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#101D2B"/><stop offset="1" stop-color="#22364B"/></linearGradient>
+  <linearGradient id="sun" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FFD978"/><stop offset="1" stop-color="#F5B942"/></linearGradient>
+  <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#000" flood-opacity=".22"/></filter>
+</defs>
+<rect width="820" height="580" rx="38" fill="url(#bg)"/>
+<circle cx="672" cy="104" r="81" fill="url(#sun)" opacity=".95"/>
+<path d="M0 417 C164 348 270 481 451 406 C590 348 680 435 820 371V580H0Z" fill="#0A141E" opacity=".75"/>
+<g opacity=".18" stroke="#fff"><path d="M40 90H780"/><path d="M40 140H780"/><path d="M40 190H780"/></g>
+<circle cx="354" cy="330" r="136" fill="#F5B942"/><circle cx="354" cy="330" r="60" fill="#101D2B"/><path d="M354 146V202M354 458V514M170 330H226M482 330H538M224 200L264 240M444 420L484 460M484 200L444 240M264 420L224 460" stroke="#F5B942" stroke-width="34" stroke-linecap="round"/><path d="M560 218L696 354M696 218L560 354" stroke="#fff" stroke-width="34" stroke-linecap="round"/>
+</svg>

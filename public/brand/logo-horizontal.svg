@@ -1,0 +1,11 @@
+<svg width="430" height="112" viewBox="0 0 430 112" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect x="4" y="8" width="96" height="96" rx="24" fill="#F5B942"/>
+  <path d="M21 74H83" stroke="#101D2B" stroke-width="7" stroke-linecap="round"/>
+  <path d="M31 69V52H51L63 42H76V69" stroke="#101D2B" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M38 52V39H54V52" stroke="#101D2B" stroke-width="7" stroke-linejoin="round"/>
+  <circle cx="38" cy="74" r="9" fill="#101D2B" stroke="#F5B942" stroke-width="4"/>
+  <circle cx="71" cy="74" r="9" fill="#101D2B" stroke="#F5B942" stroke-width="4"/>
+  <path d="M62 42L70 30H82L78 42" stroke="#101D2B" stroke-width="7" stroke-linejoin="round"/>
+  <text x="124" y="57" fill="#101D2B" font-family="Tahoma, Arial, sans-serif" font-size="35" font-weight="800">سوق المعدات</text>
+  <text x="124" y="84" fill="#637083" font-family="Tahoma, Arial, sans-serif" font-size="15" font-weight="600">منصة مصرية للمعدات وطلبات التوريد</text>
+</svg>
