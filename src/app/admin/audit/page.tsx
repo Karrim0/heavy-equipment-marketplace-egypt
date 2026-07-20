@@ -1,0 +1,7 @@
+import { Card } from "@/components/ui/card";
+import { getAuditLogs } from "@/features/trust/data";
+
+export default async function AuditPage() {
+  const logs = await getAuditLogs();
+  return <div><h1 className="text-3xl font-black">سجل التدقيق</h1><p className="mt-2 text-slate-500">آخر الإجراءات الحساسة التي تمت داخل لوحة الإدارة والمنصة.</p>{logs.length ? <div className="mt-7 overflow-x-auto rounded-2xl border border-slate-200 bg-white"><table className="w-full min-w-[820px] text-sm"><thead className="bg-slate-950 text-white"><tr><th className="p-4 text-right">الوقت</th><th className="p-4 text-right">المنفذ</th><th className="p-4 text-right">الإجراء</th><th className="p-4 text-right">النوع</th><th className="p-4 text-right">المعرّف</th><th className="p-4 text-right">البيانات</th></tr></thead><tbody>{logs.map((item) => <tr key={item.id} className="border-t"><td className="p-4 whitespace-nowrap">{new Intl.DateTimeFormat("ar-EG", { dateStyle: "short", timeStyle: "short" }).format(new Date(item.created_at))}</td><td className="p-4">{item.actor?.full_name || item.actor_id || "النظام"}</td><td className="p-4 font-black">{item.action}</td><td className="p-4">{item.entity_type}</td><td className="p-4 font-mono text-xs">{item.entity_id || "—"}</td><td className="max-w-sm p-4"><pre className="overflow-auto whitespace-pre-wrap text-xs">{JSON.stringify(item.metadata, null, 2)}</pre></td></tr>)}</tbody></table></div> : <Card className="mt-7 p-10 text-center text-slate-500">لا توجد سجلات بعد.</Card>}</div>;
+}

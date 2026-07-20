@@ -109,3 +109,7 @@ npm run build
 ## المرحلة التالية
 
 Phase 4 ستضيف طلبات التواصل وإطلاق بيانات الاتصال بشكل مُدار، المفضلة، الإشعارات، البلاغات، التوثيق، وسجل الإدارة الموسع.
+
+## Phase 4 — Leads and Trust
+
+The application now includes controlled interest requests, administrator-approved contact exchange, saved items, in-app notifications, reports, verification documents, account suspension, and audit tooling. Apply `supabase/migrations/20260720230000_phase4_leads_trust.sql` after the Phase 3 migration. Detailed steps are in `APPLY_AND_TEST_PHASE_4.md`.
